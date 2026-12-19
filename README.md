@@ -350,3 +350,13 @@ Todas las fuentes de datos utilizadas por esta API cumplen estrictamente con sus
 9. **OpenPhish Community Feed**: Proporcionado para ciberdefensa y seguridad operacional por *OpenPhish*.
 10. **PhishTank & IPsum Feeds**: Proporcionados para investigación y prevención de fraude cibernético con atribución a *PhishTank (Cisco Talos)* y *Stamparm (MIT License)*.
 11. **Apple Private Relay**: Publicado oficialmente por *Apple Inc.* para identificación de egress de privacidad.
+
+---
+
+## 🛡️ Seguridad Poscuántica (PQC)
+
+Esta API implementa primitivas criptográficas resistentes a computación cuántica:
+* **Encapsulación de claves (NIST FIPS 203):** `ML-KEM-768` (`app/security/pqc.py` vía `pqcrypto`).
+* **Firmas digitales (NIST FIPS 204):** `ML-DSA-44` (`app/security/pqc.py` vía `pqcrypto`).
+* **Tokens internos:** `JWT_ALGORITHM=HS512` por defecto (resistente al algoritmo de Shor y con margen reforzado frente a Grover).
+* **Pruebas PQC:** `tests/01_test_pqc.py`.
