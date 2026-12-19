@@ -21,3 +21,4 @@ granian>=1.2.0
 orjson>=3.9.0
 aiodns>=3.1.0
 async-lru>=2.0.0
+pytricia>=1.0.2
