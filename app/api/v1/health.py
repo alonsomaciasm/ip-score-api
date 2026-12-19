@@ -9,6 +9,7 @@ from app.services.overrides import overrides_store
 router = APIRouter(prefix="/health", tags=["Health"])
 
 START_TIME = time.time()
+_readiness_cache: dict = {"last_updated": None, "feeds": None}
 
 
 @router.get("/liveness", status_code=status.HTTP_200_OK, summary="Liveness Probe")
@@ -18,10 +19,8 @@ async def liveness():
 
 @router.get("/readiness", status_code=status.HTTP_200_OK, summary="Readiness Probe")
 async def readiness():
-    return {
-        "status": "ready",
-        "version": settings.VERSION,
-        "feeds": {
+    if _readiness_cache["feeds"] is None or _readiness_cache["last_updated"] != feed_store.last_updated:
+        _readiness_cache["feeds"] = {
             "tor_exits_loaded": len(feed_store.tor_exits.iter_cidrs()),
             "bogons_loaded": len(feed_store.bogon_ips.iter_cidrs()),
             "botnet_c2_ips_loaded": len(feed_store.botnet_c2_ips.iter_cidrs()),
@@ -30,8 +29,13 @@ async def readiness():
             "cdn_cidrs_loaded": len(feed_store.cdn_ips.iter_cidrs()),
             "abuse_ips_loaded": len(feed_store.abuse_ips.iter_cidrs()),
             "apple_relay_cidrs_loaded": len(feed_store.apple_relay_ips.iter_cidrs()),
-            "last_updated": feed_store.last_updated
+            "last_updated": feed_store.last_updated,
         }
+        _readiness_cache["last_updated"] = feed_store.last_updated
+    return {
+        "status": "ready",
+        "version": settings.VERSION,
+        "feeds": _readiness_cache["feeds"],
     }
 
 
