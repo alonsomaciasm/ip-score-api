@@ -32,8 +32,8 @@ class Settings(BaseSettings):
         description="Secret key or public key for verifying Bearer JWT tokens"
     )
     JWT_ALGORITHM: str = Field(
-        default="HS256",
-        description="JWT signing algorithm (HS256, RS256, EdDSA)"
+        default="HS512",
+        description="JWT signing algorithm (HS512 recommended for PQC Grover resistance; HS256, RS256, EdDSA)"
     )
     
     # API Keys mapping (JSON string in .env or raw dict)

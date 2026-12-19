@@ -84,3 +84,6 @@ paper_experiments/
 paper_experiments.zip
 scripts/benchmark_scientific_study.py
 docs/scientific_benchmark_results.json
+
+# PQC tracking
+PQC_IMPLEMENTATION_LOG.md
